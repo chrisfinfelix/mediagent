@@ -1,5 +1,8 @@
 const express = require("express");
-const { getMedicalResponse, streamMedicalResponse } = require("../services/claudeService");
+const {
+  getMedicalResponse,
+  streamMedicalResponse,
+} = require("../services/claudeService");
 
 const router = express.Router();
 

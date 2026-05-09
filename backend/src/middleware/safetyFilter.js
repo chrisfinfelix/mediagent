@@ -3,9 +3,17 @@
 // ─────────────────────────────────────────────────────────────
 
 const BLOCKED_TERMS = [
-  "opioid", "fentanyl", "oxycodone", "morphine", "heroin",
-  "methamphetamine", "cocaine", "ketamine", "rohypnol",
-  "prescription only", "buy without prescription",
+  "opioid",
+  "fentanyl",
+  "oxycodone",
+  "morphine",
+  "heroin",
+  "methamphetamine",
+  "cocaine",
+  "ketamine",
+  "rohypnol",
+  "prescription only",
+  "buy without prescription",
 ];
 
 function safetyFilter(req, res, next) {
@@ -18,7 +26,8 @@ function safetyFilter(req, res, next) {
   if (blocked) {
     return res.status(403).json({
       error: "This request contains content that MediAgent cannot assist with.",
-      message: "Please consult a licensed healthcare professional for prescription drug queries.",
+      message:
+        "Please consult a licensed healthcare professional for prescription drug queries.",
     });
   }
 

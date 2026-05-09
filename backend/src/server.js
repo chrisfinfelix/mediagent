@@ -26,4 +26,6 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 
 // ── Start ───────────────────────────────────────────────────
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`MediAgent backend running on port ${PORT}`));
+app.listen(PORT, () =>
+  console.log(`MediAgent backend running on port ${PORT}`),
+);

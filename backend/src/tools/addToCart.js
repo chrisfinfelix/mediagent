@@ -15,7 +15,10 @@ const addToCartTool = {
           type: "object",
           properties: {
             asin: { type: "string", description: "Amazon product ASIN" },
-            quantity: { type: "number", description: "Quantity to add (default 1)" },
+            quantity: {
+              type: "number",
+              description: "Quantity to add (default 1)",
+            },
           },
           required: ["asin"],
         },
@@ -36,7 +39,8 @@ async function addToCart({ items }) {
     status: "ok",
     cartUrl,
     itemCount: items.length,
-    message: "Cart URL created. User can open this to complete their Amazon purchase.",
+    message:
+      "Cart URL created. User can open this to complete their Amazon purchase.",
   };
 }
 

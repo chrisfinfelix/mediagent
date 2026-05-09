@@ -1,5 +1,8 @@
 const express = require("express");
-const { getMedicineLabel, checkInteractions } = require("../services/fdaService");
+const {
+  getMedicineLabel,
+  checkInteractions,
+} = require("../services/fdaService");
 const { searchMedicine } = require("../services/amazonService");
 
 const router = express.Router();

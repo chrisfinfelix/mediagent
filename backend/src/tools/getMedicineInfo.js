@@ -21,7 +21,10 @@ const getMedicineInfoTool = {
 async function getMedicineDetails({ medicine_name }) {
   const details = await getMedicineLabel(medicine_name);
   if (!details) {
-    return { status: "not_found", message: `No FDA data found for ${medicine_name}` };
+    return {
+      status: "not_found",
+      message: `No FDA data found for ${medicine_name}`,
+    };
   }
   return { status: "ok", details };
 }

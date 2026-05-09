@@ -26,7 +26,10 @@ async function searchMedicine(query) {
       ],
     };
 
-    const data = await amazonPaapi.SearchItems(commonParameters, requestParameters);
+    const data = await amazonPaapi.SearchItems(
+      commonParameters,
+      requestParameters,
+    );
     return formatProducts(data.SearchResult?.Items || []);
   } catch (error) {
     console.error("Amazon search error:", error.message);
@@ -39,7 +42,9 @@ async function searchMedicine(query) {
 function buildCartUrl(items) {
   // items = [{ asin: "B001234", quantity: 1 }, ...]
   const base = "https://www.amazon.com/gp/aws/cart/add.html";
-  const params = new URLSearchParams({ AssociateTag: process.env.AMAZON_PARTNER_TAG });
+  const params = new URLSearchParams({
+    AssociateTag: process.env.AMAZON_PARTNER_TAG,
+  });
 
   items.forEach(({ asin, quantity }, i) => {
     params.append(`ASIN.${i + 1}`, asin);

@@ -1,4 +1,7 @@
-const { searchMedicine, buildAffiliateLink } = require("../services/amazonService");
+const {
+  searchMedicine,
+  buildAffiliateLink,
+} = require("../services/amazonService");
 
 // ── Tool definition (passed to Claude API) ───────────────────
 const searchAmazonTool = {

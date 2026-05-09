@@ -1,5 +1,8 @@
 const express = require("express");
-const { buildCartUrl, buildAffiliateLink } = require("../services/amazonService");
+const {
+  buildCartUrl,
+  buildAffiliateLink,
+} = require("../services/amazonService");
 
 const router = express.Router();
 
