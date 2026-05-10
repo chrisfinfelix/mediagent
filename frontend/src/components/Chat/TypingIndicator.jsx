@@ -1,13 +1,27 @@
-// ── Animated dots shown while AI is responding ───────────────
+// ── Typing indicator ─────────────────────────────────────────
 export default function TypingIndicator() {
   return (
-    <div className="flex justify-start">
-      <div className="bg-gray-100 rounded-2xl rounded-bl-none px-4 py-3 flex gap-1 items-center">
+    <div className="msg-appear flex justify-start">
+      <div className="w-7 h-7 rounded-full bg-sage-light border border-sage flex items-center justify-center shrink-0 mr-2 mt-1 text-xs">
+        ✦
+      </div>
+      <div
+        style={{
+          background: "white",
+          borderRadius: "18px 18px 18px 4px",
+          border: "1px solid var(--border)",
+          boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
+        }}
+        className="px-5 py-4 flex gap-1.5 items-center"
+      >
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-            style={{ animationDelay: `${i * 0.15}s` }}
+            className="bounce-dot w-1.5 h-1.5 rounded-full"
+            style={{
+              background: "var(--sage)",
+              animationDelay: `${i * 0.15}s`,
+            }}
           />
         ))}
       </div>
